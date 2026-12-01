@@ -4,481 +4,290 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Project Švrćo 💗</title>
-<style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@600;700&display=swap');
+<title>Project Švrćo ❤️</title>
 
-:root {
-  --pink: #ff82c6;
-  --hot: #ff43a4;
-  --purple: #a78bfa;
-  --white: #fff5fb;
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#080613;
+ color:white;
+ font-family:Arial,sans-serif;
+ overflow-x:hidden;
+ text-align:center;
 }
-* { box-sizing:border-box; }
-body {
-  margin:0; min-height:100vh; color:var(--white);
-  font-family:'DM Sans',sans-serif;
-  background:radial-gradient(ellipse at 50% 0%,#43144c 0%,#170b24 48%,#090711 100%);
-  overflow-x:hidden;
+body:before{
+ content:"";
+ position:fixed;
+ inset:0;
+ background:
+ radial-gradient(circle at 20% 20%,#3a145c55,transparent 35%),
+ radial-gradient(circle at 80% 80%,#761b6355,transparent 35%);
+ z-index:-2;
 }
-button { font:inherit; }
-#stars {
-  position:fixed; inset:0; pointer-events:none; z-index:0;
-  background-image:
-    radial-gradient(2px 2px at 20% 30%,white,transparent),
-    radial-gradient(1px 1px at 70% 20%,#ffb5df,transparent),
-    radial-gradient(2px 2px at 90% 60%,white,transparent),
-    radial-gradient(1px 1px at 40% 80%,#d9a5ff,transparent),
-    radial-gradient(2px 2px at 10% 90%,#ffb5df,transparent);
-  background-size:230px 230px;
-  animation:twinkle 5s ease-in-out infinite alternate;
+.screen{
+ min-height:100vh;
+ display:none;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ padding:25px;
 }
-@keyframes twinkle { from{opacity:.35} to{opacity:1} }
-.screen {
-  display:none; min-height:100vh; width:100%;
-  padding:25px 18px; position:relative; z-index:1;
-  align-items:center; justify-content:center;
+.active{display:flex}
+h1{
+ color:#ff8ee7;
+ text-shadow:0 0 20px #ff32c8;
 }
-.screen.active { display:flex; }
-.container { width:min(100%,700px); margin:auto; text-align:center; }
-.panel {
-  border:1px solid rgba(255,130,198,.28);
-  border-radius:28px; padding:30px 22px;
-  background:rgba(255,255,255,.045);
-  backdrop-filter:blur(12px);
-  box-shadow:0 0 45px rgba(255,67,164,.09);
+p{line-height:1.7}
+button{
+ background:linear-gradient(135deg,#ff45c8,#8c52ff);
+ border:0;
+ border-radius:15px;
+ color:white;
+ padding:15px 24px;
+ margin:10px;
+ font-weight:bold;
+ font-size:16px;
+ cursor:pointer;
+ box-shadow:0 0 20px #c43aff55;
+ transition:.2s;
 }
-.small-label {
-  letter-spacing:4px; text-transform:uppercase;
-  font-size:11px; color:#d8a4f1;
+button:hover{transform:scale(1.06)}
+.panel{
+ width:min(500px,95%);
+ border:1px solid #d65cff55;
+ border-radius:22px;
+ background:#160c25dd;
+ padding:25px;
+ box-shadow:0 0 35px #a329c355;
 }
-h1,h2 {
-  font-family:'Playfair Display',serif;
-  color:#ffb4dc; line-height:1.2;
+.small{color:#cbb6dd}
+#gameArea{
+ position:relative;
+ width:min(500px,95vw);
+ height:360px;
+ overflow:hidden;
+ border:1px solid #9d52ff66;
+ border-radius:20px;
+ background:radial-gradient(circle,#24113d,#090613);
+ margin:15px;
 }
-h1 { font-size:clamp(35px,8vw,58px); margin:16px 0; }
-h2 { font-size:clamp(27px,6vw,40px); }
-p { line-height:1.8; color:#f0ddec; }
-button.primary {
-  border:none; color:#390b2b; font-weight:700;
-  background:linear-gradient(135deg,#ffb3dc,#ff65b5);
-  border-radius:999px; padding:15px 24px;
-  cursor:pointer; transition:.2s;
-  box-shadow:0 0 25px rgba(255,67,164,.2);
+.heart{
+ position:absolute;
+ font-size:35px;
+ cursor:pointer;
+ user-select:none;
+ animation:pulse 1s infinite alternate;
 }
-button.primary:hover { transform:scale(1.04); box-shadow:0 0 35px rgba(255,67,164,.4); }
-button.secondary {
-  border:1px solid rgba(255,160,220,.5);
-  background:rgba(255,255,255,.06);
-  color:white; border-radius:999px; padding:13px 20px;
-  cursor:pointer;
+@keyframes pulse{
+ from{transform:scale(.9)}
+ to{transform:scale(1.15)}
 }
-button:active { transform:scale(.96); }
-.tag {
-  display:inline-block; border:1px solid rgba(255,130,198,.3);
-  padding:7px 12px; border-radius:999px;
-  color:#f7c9e8; font-size:12px;
+.star{
+ font-size:55px;
+ cursor:pointer;
+ margin:20px;
+ display:inline-block;
+ animation:pulse 1.5s infinite alternate;
 }
-.progress {
-  width:100%; height:8px; border-radius:20px;
-  background:#332039; overflow:hidden; margin:20px 0;
+.star:hover{filter:drop-shadow(0 0 20px #fff)}
+#letter{
+ white-space:pre-wrap;
+ line-height:1.9;
+ text-align:left;
+ min-height:150px;
 }
-.progress-inner {
-  height:100%; width:0%; transition:width .5s;
-  background:linear-gradient(90deg,#ff43a4,#d7a0ff);
-  border-radius:20px;
+#final{
+ font-size:clamp(24px,6vw,40px);
 }
-.heart-grid {
-  display:grid; grid-template-columns:repeat(3,1fr);
-  gap:13px; margin:24px auto; max-width:390px;
+#celebration{
+ position:fixed;
+ inset:0;
+ pointer-events:none;
+ overflow:hidden;
 }
-.heart-tile {
-  aspect-ratio:1; border-radius:20px;
-  background:rgba(255,255,255,.05);
-  border:1px solid rgba(255,130,198,.2);
-  display:flex; align-items:center; justify-content:center;
-  font-size:44px; cursor:pointer; transition:.25s;
-  user-select:none;
+.confetti{
+ position:absolute;
+ top:-20px;
+ animation:fall linear forwards;
 }
-.heart-tile:hover { transform:translateY(-4px); background:rgba(255,130,198,.12); }
-.heart-tile.collected {
-  background:rgba(255,67,164,.15);
-  border-color:#ff75c2; box-shadow:0 0 20px rgba(255,67,164,.2);
-  animation:pop .4s;
-}
-.heart-tile.collected span { filter:none; }
-@keyframes pop { 50%{transform:scale(1.15)} }
-.message-box {
-  min-height:90px; padding:18px;
-  border-radius:18px; background:rgba(255,130,198,.07);
-  border:1px solid rgba(255,130,198,.15);
-  margin:20px 0; color:#ffe1f2;
-}
-.hidden { display:none!important; }
-.stars-grid {
-  display:grid; grid-template-columns:repeat(3,1fr);
-  gap:12px; margin:22px 0;
-}
-.star-card {
-  border:1px solid rgba(255,255,255,.13);
-  border-radius:18px; padding:18px 10px;
-  background:rgba(255,255,255,.04); cursor:pointer;
-  min-height:105px; transition:.2s;
-}
-.star-card:hover { background:rgba(167,139,250,.13); transform:translateY(-3px); }
-.star-card .star { font-size:30px; display:block; margin-bottom:8px; }
-.star-card small { color:#ead4f0; }
-.letter {
-  text-align:left; line-height:2; font-size:16px;
-  color:#fff0f8; white-space:pre-line;
-}
-.envelope {
-  font-size:100px; cursor:pointer; display:block;
-  transition:.3s; margin:15px auto;
-}
-.envelope:hover { transform:translateY(-5px) rotate(-3deg); }
-.choice {
-  display:flex; justify-content:center; flex-wrap:wrap;
-  gap:12px; margin-top:25px;
-}
-#confetti {
-  position:fixed; inset:0; pointer-events:none; z-index:9;
-}
-.footer { font-size:12px; color:#bda2c6; margin-top:24px; }
-.modal {
-  position:fixed; inset:0; background:rgba(5,2,10,.85);
-  display:none; align-items:center; justify-content:center;
-  padding:20px; z-index:5;
-}
-.modal.show { display:flex; }
-.modal-inner {
-  width:min(100%,400px); border-radius:24px;
-  border:1px solid #ff82c6; padding:26px;
-  background:#1b0e26; text-align:center;
-}
-@media(max-width:420px) {
-  .panel { padding:25px 17px; }
-  .heart-grid { gap:9px; }
-  .heart-tile { font-size:36px; }
+@keyframes fall{
+ to{transform:translateY(110vh) rotate(720deg)}
 }
 </style>
 </head>
+
 <body>
-<div id="stars"></div>
-<canvas id="confetti"></canvas>
 
-<!-- LOADING -->
-<section class="screen active" id="loading">
-  <div class="container">
-    <div class="panel">
-      <div style="font-size:65px">💗</div>
-      <div class="small-label">A classified operation</div>
-      <h1>Project Švrćo</h1>
-      <p>Preparing a very important mission...</p>
-      <div class="progress"><div class="progress-inner" id="loadbar"></div></div>
-      <p id="loadtext">Loading feelings... 0%</p>
-    </div>
-  </div>
-</section>
+<div id="intro" class="screen active">
+ <div class="panel">
+  <p class="small">SYSTEM // PRIVATE ACCESS</p>
+  <h1>Project Švrćo 2.0</h1>
+  <p>Pokrenuta je tajna misija.</p>
+  <p>Jedna osoba je razlog zašto je ovaj projekat nastao.</p>
+  <p class="small">Identitet: Švrćo ❤️</p>
+  <button onclick="go('mission')">POKRENI MISIJU</button>
+ </div>
+</div>
 
-<!-- INTRO -->
-<section class="screen" id="intro">
-  <div class="container">
-    <div class="panel">
-      <div class="tag">TOP SECRET • AGENT 001</div>
-      <h1>Švrćo, imamo misiju. 💌</h1>
-      <p>U ovom univerzumu postoji jedna osoba koja je nekako uspjela da postane mnogo posebnija nego što je planirano.</p>
-      <p>Za nastavak misije potrebna je samo jedna osoba.</p>
-      <h2>Ti. 🫵🏻</h2>
-      <button class="primary" onclick="startGame()">Accept mission ✨</button>
-      <div class="footer">Warning: may contain excessive amounts of affection.</div>
-    </div>
-  </div>
-</section>
+<div id="mission" class="screen">
+ <div class="panel">
+  <h1>Misija: Osvoji 5 srca</h1>
+  <p>Pronađi i klikni na svih 5 srca.</p>
+  <p id="score">Pronađeno: 0/5</p>
+  <div id="gameArea"></div>
+  <p class="small">Psst... ovo je samo početak.</p>
+ </div>
+</div>
 
-<!-- GAME -->
-<section class="screen" id="game">
-  <div class="container">
-    <div class="panel">
-      <div class="small-label">Mission 01 • Heart collector</div>
-      <h2>Prikupi 5 srca 💗</h2>
-      <p>Svako srce krije jednu malu poruku. Pronađi ih sva!</p>
-      <div class="progress"><div class="progress-inner" id="heartbar"></div></div>
-      <p id="heartcount">Collected: 0 / 5</p>
-      <div class="heart-grid" id="heartgrid"></div>
-      <div class="message-box" id="heartmessage">Izaberi jedno srce da otkriješ poruku. 💌</div>
-      <button class="primary hidden" id="continueGame" onclick="goGalaxy()">Continue mission ✨</button>
-    </div>
+<div id="galaxy" class="screen">
+ <div class="panel">
+  <h1>Galaksija naših trenutaka</h1>
+  <p>Klikni na svaku zvijezdu. Svaka ima nešto da ti kaže.</p>
+  <div>
+   <span class="star" onclick="reveal(0)">✦</span>
+   <span class="star" onclick="reveal(1)">✧</span>
+   <span class="star" onclick="reveal(2)">★</span>
   </div>
-</section>
+  <p id="starMessage">Tri zvijezde. Tri male tajne.</p>
+  <button id="galaxyNext" style="display:none" onclick="go('envelope')">
+   NASTAVI ❤️
+  </button>
+ </div>
+</div>
 
-<!-- GALAXY -->
-<section class="screen" id="galaxy">
-  <div class="container">
-    <div class="panel">
-      <div class="small-label">Mission 02 • Stellar archive</div>
-      <h2>Naša mala galaksija ✨</h2>
-      <p>Tri zvijezde. Tri male stvari koje želim da znaš.</p>
-      <div class="stars-grid">
-        <div class="star-card" onclick="openStar(0)">
-          <span class="star">🌟</span><small>Star 01</small>
-        </div>
-        <div class="star-card" onclick="openStar(1)">
-          <span class="star">🌙</span><small>Star 02</small>
-        </div>
-        <div class="star-card" onclick="openStar(2)">
-          <span class="star">💫</span><small>Star 03</small>
-        </div>
-      </div>
-      <p id="starcount">Stars discovered: 0 / 3</p>
-      <button class="primary hidden" id="galaxyNext" onclick="goLetter()">Next chapter 💌</button>
-    </div>
-  </div>
-</section>
+<div id="envelope" class="screen">
+ <div class="panel">
+  <h1>Jedno pismo za Švrća</h1>
+  <p>Pošiljalac: neko kome mnogo značiš.</p>
+  <button onclick="openLetter()" id="letterBtn">💌 OTVORI PISMO</button>
+  <p id="letter"></p>
+  <button id="finalBtn" style="display:none" onclick="go('question')">
+   IMAM JOŠ JEDNO PITANJE...
+  </button>
+ </div>
+</div>
 
-<!-- LETTER -->
-<section class="screen" id="letter">
-  <div class="container">
-    <div class="panel">
-      <div class="small-label">Mission 03 • A message from the heart</div>
-      <h2>Jedno malo pismo za Švrća. 💗</h2>
-      <div class="envelope" onclick="openLetter()" id="envelope">💌</div>
-      <p id="letterhint">Klikni na kovertu da otvoriš pismo.</p>
-      <div class="message-box hidden" id="lettercontent">
-        <div class="letter" id="lettertext"></div>
-      </div>
-      <button class="primary hidden" id="letterNext" onclick="goQuestion()">I have one more question... ❤️</button>
-    </div>
-  </div>
-</section>
+<div id="question" class="screen">
+ <div class="panel">
+  <p class="small">FINALNA MISIJA</p>
+  <h1 id="final">Švrćo, hoćeš li da mi budeš djevojka? ❤️</h1>
+  <p>Ovaj trenutak je napravljen samo za tebe.</p>
+  <button onclick="yes()">DA ❤️</button>
+  <button onclick="yes()">NARAVNO DA DA 💗</button>
+ </div>
+</div>
 
-<!-- QUESTION -->
-<section class="screen" id="question">
-  <div class="container">
-    <div class="panel">
-      <div class="small-label">Final mission • One last thing</div>
-      <div style="font-size:80px;animation:pop .8s infinite">💗</div>
-      <h1>Švrćo...</h1>
-      <h2>Hoćeš li da mi budeš djevojka?</h2>
-      <p>Ne postoji pogrešan odgovor. Samo sam želio da te pitam na poseban način. ❤️</p>
-      <div class="choice">
-        <button class="primary" onclick="finish()">DA! ❤️</button>
-        <button class="primary" onclick="finish()">DA, NARAVNO! 💗</button>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- END -->
-<section class="screen" id="ending">
-  <div class="container">
-    <div class="panel">
-      <div style="font-size:90px">🥹💖</div>
-      <div class="small-label">Mission accomplished</div>
-      <h1>Officially us.</h1>
-      <h2>Best. Mission. Ever.</h2>
-      <p>❤️</p>
-      <button class="secondary" onclick="restart()">Replay our little adventure ↻</button>
-    </div>
-  </div>
-</section>
-
-<div class="modal" id="modal" onclick="closeModal()">
-  <div class="modal-inner" onclick="event.stopPropagation()">
-    <div style="font-size:50px" id="modalemoji">✨</div>
-    <h2 id="modaltitle">A star</h2>
-    <p id="modaltext"></p>
-    <button class="primary" onclick="closeModal()">Awww 💗</button>
-  </div>
+<div id="ending" class="screen">
+ <div class="panel">
+  <h1>MISSION COMPLETE ❤️</h1>
+  <h2>Najljepši odgovor na svijetu.</h2>
+  <p>Ovaj projekat je upravo dobio svoj srećni kraj...</p>
+  <p>...ili možda tek početak. ❤️</p>
+  <h1>✨ 💗 ✨</h1>
+ </div>
+ <div id="celebration"></div>
 </div>
 
 <script>
-const messages = [
-  "Tvoj osmijeh ima neki baš bezobrazno dobar uticaj na moje raspoloženje. 💗",
-  "Nekako mi je čak i običan dan ljepši kad si ti dio njega. ✨",
-  "Tvoj nadimak Švrćo je meni nešto posebno. I ti si mi posebna. 🥹",
-  "Volim način na koji mogu da se nasmijem zbog nečega što ti kažeš. 🌷",
-  "Ovo je samo mali način da ti kažem koliko mi značiš. ❤️"
-];
-
-const starMessages = [
-  "Ne znam da li si svjesna koliko puta mi popraviš dan, a da možda uopšte ne primijetiš. 🌷",
-  "Volim što sa tobom i najobičniji trenuci nekako imaju nešto posebno. 🌙",
-  "Ako je ova galaksija beskonačna, onda mi je drago što sam u njoj pronašao baš tebe. 💫"
-];
-
-let collected = [];
-let starsFound = [];
-let letterOpened = false;
-
-function showScreen(id) {
-  document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
-  document.getElementById(id).classList.add("active");
-  window.scrollTo(0,0);
+function go(id){
+ document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ if(id==='mission') startGame();
 }
 
-let progress = 0;
-const loadbar = document.getElementById("loadbar");
-const loadtext = document.getElementById("loadtext");
-
-const loadTimer = setInterval(()=>{
-  progress += 10;
-  loadbar.style.width = progress+"%";
-  loadtext.textContent = "Loading feelings... "+progress+"%";
-  if(progress>=100){
-    clearInterval(loadTimer);
-    setTimeout(()=>showScreen("intro"),500);
-  }
-},130);
+let score=0;
+let hearts=[];
 
 function startGame(){
-  showScreen("game");
-  createHearts();
+ score=0;
+ document.getElementById('score').textContent='Pronađeno: 0/5';
+ let area=document.getElementById('gameArea');
+ area.innerHTML='';
+ hearts=[];
+ for(let i=0;i<5;i++){
+  let h=document.createElement('span');
+  h.className='heart';
+  h.innerHTML='❤️';
+  h.style.left=Math.random()*85+'%';
+  h.style.top=Math.random()*85+'%';
+  h.onclick=()=>{
+   if(h.dataset.hit)return;
+   h.dataset.hit='1';
+   h.style.display='none';
+   score++;
+   document.getElementById('score').textContent='Pronađeno: '+score+'/5';
+   if(score===5){
+    setTimeout(()=>go('galaxy'),700);
+   }
+  };
+  area.appendChild(h);
+  hearts.push(h);
+ }
 }
 
-function createHearts(){
-  const grid=document.getElementById("heartgrid");
-  grid.innerHTML="";
-  for(let i=0;i<5;i++){
-    const tile=document.createElement("div");
-    tile.className="heart-tile"+(collected.includes(i)?" collected":"");
-    tile.innerHTML=collected.includes(i)?"💖":"💝";
-    tile.onclick=()=>collectHeart(i,tile);
-    grid.appendChild(tile);
-  }
+let messages=[
+ "Da mogu birati jedan trenutak koji želim da ponovim, vjerovatno bih izabrao neki u kojem smo zajedno. ❤️",
+ "Ne znam kako ti to uspijeva, ali čak i običan dan uz tebe postane poseban.",
+ "Ovo nije samo igrica. Svaki njen dio napravljen je sa jednom osobom na umu. Tobom. ❤️"
+];
+let revealed=[];
+
+function reveal(i){
+ if(revealed.includes(i))return;
+ revealed.push(i);
+ document.getElementById('starMessage').textContent=messages[i];
+ if(revealed.length===3){
+  document.getElementById('galaxyNext').style.display='inline-block';
+ }
 }
 
-function collectHeart(i,tile){
-  if(collected.includes(i))return;
-  collected.push(i);
-  tile.classList.add("collected");
-  tile.innerHTML="❤️";
-  document.getElementById("heartcount").textContent=
-    "Collected: "+collected.length+" / 5";
-  document.getElementById("heartbar").style.width=
-    (collected.length/5*100)+"%";
-  document.getElementById("heartmessage").textContent=messages[i];
-  if(collected.length===5){
-    document.getElementById("heartmessage").textContent=
-      "Sva srca su pronađena. Misija je uspješno izvršena. 🥹❤️";
-    document.getElementById("continueGame").classList.remove("hidden");
-  }
-}
+let letterText=
+"Švrćo... ❤️\n\n" +
+"Možda ovo nije najobičniji način da nekome postaviš jedno pitanje, ali želio sam da napravim nešto što će biti samo tvoje.\n\n"+
+"Ne znam uvijek kako da kažem sve što osjećam, ali znam da mi tvoje prisustvo znači mnogo. Tvoj osmijeh, naši razgovori, sitnice koje možda ni ne primijetiš... sve to ima posebno mjesto kod mene.\n\n"+
+"Zato sam napravio ovaj mali svijet. Da ti pokažem koliko mi je stalo, na način koji ćeš možda pamtiti.\n\n"+
+"I sada... imam jedno pitanje. ❤️";
 
-function goGalaxy(){
-  showScreen("galaxy");
-}
-
-function openStar(i){
-  if(!starsFound.includes(i)){
-    starsFound.push(i);
-    document.getElementById("starcount").textContent=
-      "Stars discovered: "+starsFound.length+" / 3";
-  }
-  document.getElementById("modaltitle").textContent=
-    ["A little sunshine ☀️","A little moonlight 🌙","A little universe 💫"][i];
-  document.getElementById("modaltext").textContent=starMessages[i];
-  document.getElementById("modalemoji").textContent=
-    ["🌟","🌙","💫"][i];
-  document.getElementById("modal").classList.add("show");
-  if(starsFound.length===3){
-    document.getElementById("galaxyNext").classList.remove("hidden");
-  }
-}
-
-function closeModal(){
-  document.getElementById("modal").classList.remove("show");
-}
-
-function goLetter(){
-  showScreen("letter");
-}
+let letterOpened=false;
 
 function openLetter(){
-  if(letterOpened)return;
-  letterOpened=true;
-  document.getElementById("envelope").textContent="💗";
-  document.getElementById("letterhint").textContent="Pismo za tebe:";
-  document.getElementById("lettercontent").classList.remove("hidden");
-  document.getElementById("letterNext").classList.remove("hidden");
-
-  const text = `Švrćo,
-
-Ne znam da li postoji savršen način da se nekome kaže koliko ti znači, pa sam odlučio da napravim ovo.
-
-Želio sam da imaš nešto što će te nasmijati, nešto što je samo tvoje i nešto što će ti pokazati da mi je stalo.
-
-Neću da ovo bude samo pitanje ili samo jedan trenutak. Želim da znaš da mi je baš lijepo sa tobom i da bih volio da napravimo još mnogo lijepih trenutaka zajedno.
-
-I zato...`;
-
-  const el=document.getElementById("lettertext");
-  el.textContent="";
-  let i=0;
-  const typeTimer=setInterval(()=>{
-    el.textContent+=text[i];
-    i++;
-    if(i>=text.length)clearInterval(typeTimer);
-  },28);
-}
-
-function goQuestion(){
-  showScreen("question");
-}
-
-function finish(){
-  showScreen("ending");
-  launchConfetti();
-}
-
-function restart(){
-  collected=[];
-  starsFound=[];
-  letterOpened=false;
-  document.getElementById("continueGame").classList.add("hidden");
-  document.getElementById("galaxyNext").classList.add("hidden");
-  document.getElementById("letterNext").classList.add("hidden");
-  document.getElementById("lettercontent").classList.add("hidden");
-  document.getElementById("letterhint").textContent="Klikni na kovertu da otvoriš pismo.";
-  document.getElementById("envelope").textContent="💌";
-  document.getElementById("starcount").textContent="Stars discovered: 0 / 3";
-  document.getElementById("heartcount").textContent="Collected: 0 / 5";
-  document.getElementById("heartbar").style.width="0%";
-  document.getElementById("heartmessage").textContent="Izaberi jedno srce da otkriješ poruku. 💌";
-  showScreen("intro");
-}
-
-/* confetti */
-function launchConfetti(){
-  const canvas=document.getElementById("confetti");
-  const ctx=canvas.getContext("2d");
-  canvas.width=window.innerWidth;
-  canvas.height=window.innerHeight;
-  const pieces=[];
-  for(let i=0;i<180;i++){
-    pieces.push({
-      x:Math.random()*canvas.width,
-      y:-Math.random()*canvas.height,
-      size:Math.random()*8+4,
-      speed:Math.random()*4+2,
-      drift:Math.random()*3-1.5,
-      emoji:["💗","✨","🌸","💕","💖"][Math.floor(Math.random()*5)]
-    });
+ if(letterOpened)return;
+ letterOpened=true;
+ document.getElementById('letterBtn').style.display='none';
+ let el=document.getElementById('letter');
+ let i=0;
+ function type(){
+  if(i<letterText.length){
+   el.textContent+=letterText.charAt(i);
+   i++;
+   setTimeout(type,35);
+  }else{
+   document.getElementById('finalBtn').style.display='inline-block';
   }
-  let frames=0;
-  function draw(){
-    ctx.clearRect(0,0,canvas.width,canvas.height);
-    pieces.forEach(p=>{
-      p.y+=p.speed;p.x+=p.drift;
-      ctx.font=p.size*2+"px Arial";
-      ctx.fillText(p.emoji,p.x,p.y);
-      if(p.y>canvas.height)p.y=-20;
-    });
-    frames++;
-    if(frames<500)requestAnimationFrame(draw);
-    else ctx.clearRect(0,0,canvas.width,canvas.height);
-  }
-  draw();
+ }
+ type();
+}
+
+function yes(){
+ go('ending');
+ confetti();
+}
+
+function confetti(){
+ let area=document.getElementById('celebration');
+ area.innerHTML='';
+ let symbols=['❤️','💖','💕','✨','💗','🌸'];
+ for(let i=0;i<100;i++){
+  let e=document.createElement('span');
+  e.className='confetti';
+  e.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+  e.style.left=Math.random()*100+'%';
+  e.style.animationDuration=(2+Math.random()*4)+'s';
+  e.style.fontSize=(14+Math.random()*24)+'px';
+  e.style.animationDelay=Math.random()*2+'s';
+  area.appendChild(e);
+ }
 }
 </script>
 </body>
