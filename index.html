@@ -167,6 +167,15 @@
       transition: .25s;
     }
     .secondary:hover { background: #ffffff0b; transform: translateY(-2px); }
+    .maybe-message {
+      color: #ffb9ec;
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(17px, 3.8vw, 21px);
+      line-height: 1.6;
+      margin: 20px 0 0;
+      animation: fadeIn .5s ease both;
+      text-shadow: 0 0 18px #ff79d933;
+    }
     .row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
     .pill {
       display: inline-block;
@@ -524,9 +533,10 @@
       <div class="line"></div>
       <p>Jer ja bih baš volio da zajedno<br>čuvamo neke naše noći.</p>
       <div class="row">
-        <button class="primary" onclick="answer()">Da. ❤️</button>
-        <button class="secondary" onclick="answer()">Pa naravno. 💗</button>
+        <button class="primary" onclick="answer()">DA</button>
+        <button class="secondary" onclick="maybeAnswer()">Možda</button>
       </div>
+      <p id="maybeMessage" class="hidden maybe-message" aria-live="polite">Odgovori normalno, da ti ne dolazim u Bijelo Polje (:</p>
     </div>
   </section>
 
@@ -583,7 +593,7 @@
       if (id === 'game' && !gameStarted && collected === 0) startGame();
     }
 
-    /* EFEKAT MALOG SRCA */
+    /* EFEKAT MALOG SRCА */
     function floatHeart(x, y) {
       const particle = document.createElement('div');
       particle.className = 'fall';
@@ -695,19 +705,23 @@
     /* PISMO — TEKST SE OTKRIVA POSTEPENO */
     const letterText = `Švrćo... ❤️
 
-Ne znam da li postoji savršen način da se nekome pokaže koliko ti znači, pa sam odlučio da pokušam da napravim jedan mali svemir.
+Ne znam da li postoji savršen način da se nekome kaže koliko ti znači.
 
-Možda nijesam uvijek najbolji u tome da kažem sve što osjećam. Ali postoje trenuci, sitnice i pogledi koji mi ostanu u glavi mnogo duže nego što očekujem.
+Možda ne postoji.
 
-Postoje noći koje bih volio da ponovim. Postoje mirisi koje ne zaboraviš. Postoje razgovori zbog kojih ne primijetiš koliko je sati.
+Možda se sve to krije u sitnicama, u pogledima, u smijehu, u porukama koje ne želimo da završimo, u onim trenucima kada je sasvim dovoljno samo biti tu.
 
-I postoji ta želja da jednog dana, ili mnogo dana, opet zajedno čekamo izlazak Sunca.
+Volim ideju naših malih trenutaka.
 
-Da zajedno čuvamo noć od budnih (:
+Volim ideju da negdje postoji osoba sa kojom bih mogao da pričam o svemu i ni o čemu, da se smijem bez razloga, da šetam bez cilja i da gledam nebo dok vrijeme prolazi.
 
-Ne tražim savršenstvo. Samo bih volio da zajedno pravimo neke naše male, lijepe stvari.
+I nekako, kada pomislim na sve to, pomislim na tebe.
 
-Zato imam jedno pitanje. ❤️`;
+Ne želim da ovo bude samo jedna stranica.
+
+Želim da bude mali podsjetnik na to koliko mi je lijepa ideja da imamo nešto svoje.
+
+Nešto što nije savršeno, ali je naše.`;
 
     let letterOpened = false;
     function openLetter() {
@@ -729,7 +743,12 @@ Zato imam jedno pitanje. ❤️`;
       typeNext();
     }
 
-    /* ODGOVOR I ZAVRŠNA ANIMACIJA */
+    /* ODGOVORI NA PITANJE */
+    function maybeAnswer() {
+      document.getElementById('maybeMessage').classList.remove('hidden');
+    }
+
+    /* DA VODI NA ZAVRŠNU STRANICU */
     function answer() {
       go('ending');
       rain();
@@ -768,6 +787,7 @@ Zato imam jedno pitanje. ❤️`;
       document.getElementById('envelope').classList.remove('hidden');
       document.getElementById('envelopeHint').textContent = 'Klikni na pismo.';
       document.getElementById('letterNext').classList.add('hidden');
+      document.getElementById('maybeMessage').classList.add('hidden');
       document.getElementById('celebration').innerHTML = '';
       go('intro');
     }
