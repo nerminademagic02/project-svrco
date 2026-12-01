@@ -3,292 +3,737 @@
 <html lang="sr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Project Švrćo ❤️</title>
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="theme-color" content="#080713">
+<title>Švrćo ❤️</title>
 
 <style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap');
+
+:root{
+ --bg:#080713;
+ --pink:#ff7bd5;
+ --purple:#a58bff;
+ --white:#f7efff;
+ --muted:#b6a8ca;
+ --glass:rgba(19,14,35,.72);
+}
+
 *{box-sizing:border-box}
+html{scroll-behavior:smooth}
 body{
  margin:0;
- background:#080613;
- color:white;
- font-family:Arial,sans-serif;
+ color:var(--white);
+ background:var(--bg);
+ font-family:'DM Sans',sans-serif;
  overflow-x:hidden;
- text-align:center;
 }
+button{font-family:inherit}
 body:before{
  content:"";
  position:fixed;
  inset:0;
- background:
- radial-gradient(circle at 20% 20%,#3a145c55,transparent 35%),
- radial-gradient(circle at 80% 80%,#761b6355,transparent 35%);
+ pointer-events:none;
  z-index:-2;
+ background:
+ radial-gradient(ellipse at 20% 10%,#44235c66,transparent 40%),
+ radial-gradient(ellipse at 80% 30%,#291e6655,transparent 40%),
+ radial-gradient(ellipse at 50% 100%,#741b4455,transparent 45%);
+}
+#sky,#shootingLayer{
+ position:fixed;
+ inset:0;
+ pointer-events:none;
+ overflow:hidden;
+ z-index:0;
+}
+.starbg{
+ position:absolute;
+ background:white;
+ border-radius:50%;
+ animation:twinkle infinite alternate ease-in-out;
+}
+@keyframes twinkle{
+ from{opacity:.15;transform:scale(.7)}
+ to{opacity:1;transform:scale(1.4)}
+}
+.shooting{
+ position:absolute;
+ height:2px;
+ width:140px;
+ background:linear-gradient(90deg,transparent,#fff,#ff8de0,transparent);
+ transform:rotate(-35deg);
+ animation:shoot 1.5s linear forwards;
+ filter:drop-shadow(0 0 8px #ff8de0);
+}
+@keyframes shoot{
+ 0%{transform:translate(0,0) rotate(-35deg);opacity:0}
+ 10%{opacity:1}
+ 100%{transform:translate(-600px,400px) rotate(-35deg);opacity:0}
 }
 .screen{
- min-height:100vh;
+ min-height:100svh;
  display:none;
- flex-direction:column;
+ position:relative;
+ z-index:1;
  align-items:center;
  justify-content:center;
- padding:25px;
+ flex-direction:column;
+ padding:30px 18px;
 }
-.active{display:flex}
+.screen.active{
+ display:flex;
+ animation:fadeIn .9s ease both;
+}
+@keyframes fadeIn{
+ from{opacity:0;transform:translateY(15px)}
+ to{opacity:1;transform:translateY(0)}
+}
+.panel{
+ width:min(760px,100%);
+ border:1px solid #ffffff16;
+ background:linear-gradient(145deg,#171125d9,#0c0918ed);
+ backdrop-filter:blur(18px);
+ border-radius:28px;
+ padding:clamp(24px,5vw,46px);
+ box-shadow:0 0 80px #8d35bb18, inset 0 0 30px #ffffff03;
+ position:relative;
+ overflow:hidden;
+}
+.panel:before{
+ content:"";
+ position:absolute;
+ width:250px;height:250px;
+ top:-180px;right:-100px;
+ border-radius:50%;
+ background:#a855f733;
+ filter:blur(50px);
+ pointer-events:none;
+}
+.eyebrow{
+ letter-spacing:4px;
+ text-transform:uppercase;
+ color:var(--purple);
+ font-size:11px;
+}
+h1,h2,h3{
+ font-family:'Playfair Display',serif;
+ font-weight:500;
+}
 h1{
- color:#ff8ee7;
- text-shadow:0 0 20px #ff32c8;
+ font-size:clamp(42px,9vw,85px);
+ line-height:1.05;
+ margin:20px 0;
+ background:linear-gradient(120deg,#fff,#ff9be8,#bba4ff,#fff);
+ background-size:250%;
+ -webkit-background-clip:text;
+ background-clip:text;
+ color:transparent;
+ animation:shine 8s linear infinite;
 }
-p{line-height:1.7}
+@keyframes shine{
+ to{background-position:250%}
+}
+h2{font-size:clamp(28px,6vw,48px)}
+p{
+ color:#ded5ee;
+ line-height:1.85;
+}
+.small{font-size:13px;color:var(--muted)}
 button{
- background:linear-gradient(135deg,#ff45c8,#8c52ff);
- border:0;
- border-radius:15px;
+ border:1px solid #ffffff22;
+ background:linear-gradient(135deg,#db65cf,#7852dc);
  color:white;
  padding:15px 24px;
- margin:10px;
- font-weight:bold;
- font-size:16px;
+ border-radius:50px;
+ font-weight:700;
+ font-size:14px;
+ letter-spacing:.5px;
  cursor:pointer;
- box-shadow:0 0 20px #c43aff55;
- transition:.2s;
+ transition:transform .25s,box-shadow .25s,filter .25s;
+ box-shadow:0 0 30px #bb50dc28;
 }
-button:hover{transform:scale(1.06)}
-.panel{
- width:min(500px,95%);
- border:1px solid #d65cff55;
- border-radius:22px;
- background:#160c25dd;
- padding:25px;
- box-shadow:0 0 35px #a329c355;
+button:hover{
+ transform:translateY(-3px) scale(1.02);
+ box-shadow:0 0 35px #e879dd55;
+ filter:brightness(1.12);
 }
-.small{color:#cbb6dd}
+button:active{transform:scale(.97)}
+.secondary{
+ background:transparent;
+ border:1px solid #c99bff55;
+ box-shadow:none;
+}
+.row{
+ display:flex;
+ flex-wrap:wrap;
+ justify-content:center;
+ gap:10px;
+}
+.pill{
+ border:1px solid #ffffff15;
+ background:#ffffff06;
+ padding:9px 15px;
+ border-radius:50px;
+ color:#d4c2ed;
+ font-size:12px;
+}
+#intro{
+ background:radial-gradient(ellipse at center,#28133966,transparent 70%);
+}
+.introLogo{
+ font-size:clamp(65px,15vw,140px);
+ font-family:'Playfair Display',serif;
+ font-style:italic;
+ text-shadow:0 0 50px #d946ef66;
+ animation:float 4s ease-in-out infinite;
+}
+@keyframes float{
+ 50%{transform:translateY(-12px)}
+}
+.line{
+ width:120px;
+ height:1px;
+ background:linear-gradient(90deg,transparent,#ff90e9,transparent);
+ margin:25px auto;
+}
 #gameArea{
  position:relative;
- width:min(500px,95vw);
- height:360px;
+ height:400px;
+ width:100%;
+ border:1px solid #c28aff33;
+ border-radius:22px;
  overflow:hidden;
- border:1px solid #9d52ff66;
- border-radius:20px;
- background:radial-gradient(circle,#24113d,#090613);
- margin:15px;
+ background:
+ radial-gradient(circle at 50% 50%,#251239,#0b0816 75%);
 }
-.heart{
+.orb{
  position:absolute;
- font-size:35px;
+ font-size:30px;
  cursor:pointer;
  user-select:none;
- animation:pulse 1s infinite alternate;
+ filter:drop-shadow(0 0 15px #ff72d8);
+ animation:orbFloat 3s ease-in-out infinite;
+ transition:.25s;
 }
-@keyframes pulse{
- from{transform:scale(.9)}
- to{transform:scale(1.15)}
+.orb:hover{transform:scale(1.5)}
+@keyframes orbFloat{
+ 50%{transform:translateY(-12px)}
 }
-.star{
- font-size:55px;
+.gameHud{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ margin:15px 0;
+ gap:10px;
+}
+#counter{
+ font-size:14px;
+ color:#ffb7ef;
+}
+.progress{
+ height:5px;
+ background:#ffffff10;
+ border-radius:10px;
+ overflow:hidden;
+ margin:12px 0;
+}
+#bar{
+ height:100%;
+ width:0;
+ background:linear-gradient(90deg,#c05bff,#ff89dd);
+ transition:width .5s;
+ box-shadow:0 0 15px #ff89dd;
+}
+#starMap{
+ position:relative;
+ width:100%;
+ height:350px;
+ background:radial-gradient(circle,#26143b,#080713);
+ border-radius:22px;
+ overflow:hidden;
+ border:1px solid #ffffff10;
+}
+.constellation{
+ position:absolute;
+ color:#ffe4ff;
+ font-size:40px;
  cursor:pointer;
- margin:20px;
- display:inline-block;
- animation:pulse 1.5s infinite alternate;
+ transition:.3s;
+ text-shadow:0 0 15px #d77bff;
+ animation:twinkle 2s infinite alternate;
 }
-.star:hover{filter:drop-shadow(0 0 20px #fff)}
-#letter{
- white-space:pre-wrap;
- line-height:1.9;
+.constellation:hover{transform:scale(1.5)}
+.c1{top:20%;left:20%}
+.c2{top:65%;left:48%}
+.c3{top:24%;right:20%}
+.starLine{
+ position:absolute;
+ height:1px;
+ background:linear-gradient(90deg,#c7aaff44,#ffffff55);
+ transform-origin:left;
+}
+#starText{
+ min-height:100px;
+ margin-top:20px;
+ font-family:'Playfair Display',serif;
+ font-style:italic;
+ font-size:clamp(20px,4vw,29px);
+ color:#ffd5f4;
+}
+.letter{
  text-align:left;
- min-height:150px;
+ font-family:'Playfair Display',serif;
+ font-size:clamp(18px,4vw,23px);
+ line-height:2;
+ color:#f1dffb;
 }
-#final{
- font-size:clamp(24px,6vw,40px);
+.hidden{display:none!important}
+.envelope{
+ font-size:100px;
+ cursor:pointer;
+ display:inline-block;
+ filter:drop-shadow(0 0 30px #f368d966);
+ animation:float 3s infinite;
+}
+#typed{
+ white-space:pre-wrap;
+ min-height:120px;
+}
+.signature{
+ color:#ff9ee9;
+ font-style:italic;
+}
+#finalScreen{
+ background:radial-gradient(ellipse at center,#5b245a33,transparent 65%);
+}
+.bigHeart{
+ font-size:70px;
+ animation:heartBeat 1.6s infinite;
+}
+@keyframes heartBeat{
+ 0%,100%{transform:scale(1)}
+ 15%{transform:scale(1.18)}
+ 30%{transform:scale(1)}
+ 45%{transform:scale(1.12)}
 }
 #celebration{
  position:fixed;
  inset:0;
  pointer-events:none;
+ z-index:50;
  overflow:hidden;
 }
-.confetti{
+.fall{
  position:absolute;
- top:-20px;
+ top:-50px;
  animation:fall linear forwards;
 }
 @keyframes fall{
- to{transform:translateY(110vh) rotate(720deg)}
+ to{transform:translateY(110vh) rotate(720deg);opacity:.2}
+}
+.memory{
+ position:relative;
+ border:1px solid #ffffff13;
+ border-radius:18px;
+ padding:20px;
+ margin:12px 0;
+ background:#ffffff04;
+}
+.memory:hover{background:#ffffff08}
+.memoryTitle{
+ color:#ffb2e9;
+ font-family:'Playfair Display',serif;
+ font-size:24px;
+}
+#secret{
+ opacity:0;
+ transition:opacity 1.4s;
+ font-style:italic;
+ color:#ffd1f0;
+}
+#secret.show{opacity:1}
+footer{
+ padding:20px;
+ color:#84779d;
+ font-size:11px;
+ letter-spacing:2px;
+}
+.musicBtn{
+ position:fixed;
+ right:18px;
+ bottom:18px;
+ z-index:5;
+ border-radius:50%;
+ width:50px;height:50px;
+ padding:0;
+ background:#211532;
+}
+@media(max-width:600px){
+ .panel{border-radius:22px}
+ #gameArea{height:330px}
+ #starMap{height:290px}
+ .introLogo{font-size:75px}
 }
 </style>
 </head>
 
 <body>
 
-<div id="intro" class="screen active">
- <div class="panel">
-  <p class="small">SYSTEM // PRIVATE ACCESS</p>
-  <h1>Project Švrćo 2.0</h1>
-  <p>Pokrenuta je tajna misija.</p>
-  <p>Jedna osoba je razlog zašto je ovaj projekat nastao.</p>
-  <p class="small">Identitet: Švrćo ❤️</p>
-  <button onclick="go('mission')">POKRENI MISIJU</button>
- </div>
-</div>
+<div id="sky"></div>
+<div id="shootingLayer"></div>
+<div id="celebration"></div>
 
-<div id="mission" class="screen">
- <div class="panel">
-  <h1>Misija: Osvoji 5 srca</h1>
-  <p>Pronađi i klikni na svih 5 srca.</p>
-  <p id="score">Pronađeno: 0/5</p>
-  <div id="gameArea"></div>
-  <p class="small">Psst... ovo je samo početak.</p>
- </div>
-</div>
+<button class="musicBtn" id="music" title="Ambient sound">♫</button>
 
-<div id="galaxy" class="screen">
+<!-- INTRO -->
+<section id="intro" class="screen active">
+ <div class="panel" style="text-align:center">
+  <div class="eyebrow">a little universe made for one person</div>
+  <div class="introLogo">Švrćo</div>
+  <div class="line"></div>
+  <p>Postoje neke stvari koje je lakše pokazati<br>nego objasniti riječima.</p>
+  <p class="small">Ovo je jedna od njih.</p>
+  <br>
+  <button onclick="go('welcome')">Uđi u naš mali svemir ✦</button>
+ </div>
+</section>
+
+<!-- WELCOME -->
+<section id="welcome" class="screen">
+ <div class="panel" style="text-align:center">
+  <div class="eyebrow">ACCESS GRANTED</div>
+  <h1 style="font-size:55px">Dobro došla.</h1>
+  <p>Negdje između svih običnih dana,<br>
+  postoji jedan mali svemir koji mi je posebno drag.</p>
+  <p>U njemu su neke pjesme, neke noći,<br>
+  mirisi, osmijesi i stvari koje možda nikad nijesam rekao.</p>
+  <p class="small">Za ulazak je potrebno pronaći pet svjetlosti.</p>
+  <button onclick="go('game')">Pronađi svjetlosti</button>
+ </div>
+</section>
+
+<!-- GAME -->
+<section id="game" class="screen">
  <div class="panel">
-  <h1>Galaksija naših trenutaka</h1>
-  <p>Klikni na svaku zvijezdu. Svaka ima nešto da ti kaže.</p>
-  <div>
-   <span class="star" onclick="reveal(0)">✦</span>
-   <span class="star" onclick="reveal(1)">✧</span>
-   <span class="star" onclick="reveal(2)">★</span>
+  <div class="eyebrow">THE LITTLE QUEST</div>
+  <h2>Pet svjetlosti</h2>
+  <p>Negdje u ovom malom svemiru sakriveno je pet svjetlosti.</p>
+  <p>Pronađi ih. Svaka je tu s razlogom.</p>
+  <div class="gameHud">
+   <span class="small">Tvoj napredak</span>
+   <span id="counter">0 / 5</span>
   </div>
-  <p id="starMessage">Tri zvijezde. Tri male tajne.</p>
-  <button id="galaxyNext" style="display:none" onclick="go('envelope')">
-   NASTAVI ❤️
+  <div class="progress"><div id="bar"></div></div>
+  <div id="gameArea"></div>
+  <p class="small" id="gameHint">Pokušaj da ih pronađeš.</p>
+ </div>
+</section>
+
+<!-- MEMORIES -->
+<section id="memories" class="screen">
+ <div class="panel">
+  <div class="eyebrow">STARDUST & MEMORIES</div>
+  <h2>Male stvari.</h2>
+  <p>Možda su upravo one najveće.</p>
+
+  <div id="starMap">
+   <span class="constellation c1" onclick="memory(0)">✦</span>
+   <span class="constellation c2" onclick="memory(1)">✧</span>
+   <span class="constellation c3" onclick="memory(2)">★</span>
+  </div>
+
+  <div id="starText">Izaberi jednu zvijezdu.</div>
+  <p class="small" id="starCount">0 / 3 otkrivene</p>
+
+  <button id="memNext" class="hidden" onclick="go('letterScreen')">
+   Jedno pismo...
   </button>
  </div>
-</div>
+</section>
 
-<div id="envelope" class="screen">
- <div class="panel">
-  <h1>Jedno pismo za Švrća</h1>
-  <p>Pošiljalac: neko kome mnogo značiš.</p>
-  <button onclick="openLetter()" id="letterBtn">💌 OTVORI PISMO</button>
-  <p id="letter"></p>
-  <button id="finalBtn" style="display:none" onclick="go('question')">
-   IMAM JOŠ JEDNO PITANJE...
+<!-- LETTER -->
+<section id="letterScreen" class="screen">
+ <div class="panel" style="text-align:center">
+  <div class="eyebrow">A LETTER FOR YOU</div>
+  <h2>Nešto što želim da znaš.</h2>
+  <div class="envelope" onclick="openLetter()" id="envelope">💌</div>
+  <p class="small" id="envelopeHint">Klikni na pismo.</p>
+  <div class="letter" id="typed"></div>
+  <button id="letterNext" class="hidden" onclick="go('night')">
+   Još nešto... ✦
   </button>
  </div>
-</div>
+</section>
 
-<div id="question" class="screen">
- <div class="panel">
-  <p class="small">FINALNA MISIJA</p>
-  <h1 id="final">Švrćo, hoćeš li da mi budeš djevojka? ❤️</h1>
-  <p>Ovaj trenutak je napravljen samo za tebe.</p>
-  <button onclick="yes()">DA ❤️</button>
-  <button onclick="yes()">NARAVNO DA DA 💗</button>
- </div>
-</div>
+<!-- NIGHT SCENE -->
+<section id="night" class="screen">
+ <div class="panel" style="text-align:center">
+  <div class="eyebrow">SOMEWHERE BETWEEN NIGHT & MORNING</div>
+  <h2>Postoji jedna slika koju volim.</h2>
+  <p>Ne mora da bude savršena.<br>
+  Ne mora ništa veliko da se desi.</p>
 
-<div id="ending" class="screen">
- <div class="panel">
-  <h1>MISSION COMPLETE ❤️</h1>
-  <h2>Najljepši odgovor na svijetu.</h2>
-  <p>Ovaj projekat je upravo dobio svoj srećni kraj...</p>
-  <p>...ili možda tek početak. ❤️</p>
-  <h1>✨ 💗 ✨</h1>
+  <div style="margin:30px auto">
+   <div style="font-size:clamp(45px,12vw,90px);filter:drop-shadow(0 0 30px #a78bff)">
+    🌙
+   </div>
+   <div style="font-size:clamp(50px,13vw,100px);filter:drop-shadow(0 0 30px #ff9cce)">
+    🌅
+   </div>
+  </div>
+
+  <p style="font-family:'Playfair Display',serif;font-size:clamp(25px,6vw,38px);color:#ffd4f3">
+   Da opet zajedno čekamo izlazak Sunca.
+  </p>
+
+  <p>Da zajedno čuvamo noć od budnih (:</p>
+
+  <button onclick="go('finalScreen')">❤️</button>
  </div>
- <div id="celebration"></div>
-</div>
+</section>
+
+<!-- FINAL -->
+<section id="finalScreen" class="screen">
+ <div class="panel" style="text-align:center">
+  <div class="eyebrow">ONE LAST THING</div>
+  <div class="bigHeart">💗</div>
+  <h1 style="font-size:clamp(40px,8vw,70px)">Švrćo</h1>
+
+  <p style="font-family:'Playfair Display',serif;font-size:clamp(25px,5vw,38px);color:#ffb9ec">
+   Hoćeš li da mi budeš djevojka?
+  </p>
+
+  <div class="line"></div>
+
+  <p>Jer ja bih baš volio da zajedno<br>
+  čuvamo neke naše noći.</p>
+
+  <button onclick="answer()">Da. ❤️</button>
+  <button class="secondary" onclick="answer()">Pa naravno. 💗</button>
+ </div>
+</section>
+
+<section id="ending" class="screen">
+ <div class="panel" style="text-align:center">
+  <div class="eyebrow">THE UNIVERSE IS A LITTLE BRIGHTER</div>
+  <h1 style="font-size:70px">Švrćo ❤️</h1>
+  <div class="bigHeart">💖</div>
+  <h2>Volio bih da ovo<br> bude početak nečeg lijepog.</h2>
+  <p>Za naše noći, naše jutra,<br>
+  naše smijehove i sve ono što tek dolazi.</p>
+  <div class="line"></div>
+  <p class="signature">S ljubavlju. ❤️</p>
+ </div>
+ <footer>THE END? &nbsp; OR THE BEGINNING.</footer>
+</section>
 
 <script>
-function go(id){
- document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
- document.getElementById(id).classList.add('active');
- if(id==='mission') startGame();
+/* STARFIELD */
+const sky=document.getElementById('sky');
+for(let i=0;i<180;i++){
+ const s=document.createElement('div');
+ s.className='starbg';
+ s.style.left=Math.random()*100+'%';
+ s.style.top=Math.random()*100+'%';
+ let size=Math.random()*3+1;
+ s.style.width=size+'px';
+ s.style.height=size+'px';
+ s.style.animationDuration=(1+Math.random()*4)+'s';
+ s.style.animationDelay=Math.random()*4+'s';
+ sky.appendChild(s);
 }
 
-let score=0;
-let hearts=[];
+/* SHOOTING STARS */
+function shootingStar(){
+ const layer=document.getElementById('shootingLayer');
+ const s=document.createElement('div');
+ s.className='shooting';
+ s.style.left=(30+Math.random()*90)+'%';
+ s.style.top=(Math.random()*60)+'%';
+ layer.appendChild(s);
+ setTimeout(()=>s.remove(),1700);
+}
+setInterval(shootingStar,4200);
+
+/* SCENE NAVIGATION */
+function go(id){
+ document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'));
+ const target=document.getElementById(id);
+ target.classList.add('active');
+ if(id==='game')startGame();
+ window.scrollTo(0,0);
+}
+
+/* ORB GAME */
+let collected=0;
+let gameActive=false;
 
 function startGame(){
- score=0;
- document.getElementById('score').textContent='Pronađeno: 0/5';
- let area=document.getElementById('gameArea');
+ if(gameActive)return;
+ gameActive=true;
+ collected=0;
+ const area=document.getElementById('gameArea');
  area.innerHTML='';
- hearts=[];
- for(let i=0;i<5;i++){
-  let h=document.createElement('span');
-  h.className='heart';
-  h.innerHTML='❤️';
-  h.style.left=Math.random()*85+'%';
-  h.style.top=Math.random()*85+'%';
-  h.onclick=()=>{
-   if(h.dataset.hit)return;
-   h.dataset.hit='1';
-   h.style.display='none';
-   score++;
-   document.getElementById('score').textContent='Pronađeno: '+score+'/5';
-   if(score===5){
-    setTimeout(()=>go('galaxy'),700);
+ document.getElementById('counter').textContent='0 / 5';
+ document.getElementById('bar').style.width='0%';
+ const positions=[
+  [12,14],[72,20],[43,66],[18,72],[80,75]
+ ];
+ positions.forEach((pos,i)=>{
+  const orb=document.createElement('div');
+  orb.className='orb';
+  orb.innerHTML=['✦','✧','✨','💫','★'][i];
+  orb.style.left=pos[0]+'%';
+  orb.style.top=pos[1]+'%';
+  orb.style.animationDelay=i*.3+'s';
+  orb.onclick=()=>{
+   if(orb.dataset.hit)return;
+   orb.dataset.hit='true';
+   orb.style.transition='1s';
+   orb.style.transform='scale(4)';
+   orb.style.opacity='0';
+   setTimeout(()=>orb.remove(),600);
+   collected++;
+   document.getElementById('counter').textContent=collected+' / 5';
+   document.getElementById('bar').style.width=(collected*20)+'%';
+   document.getElementById('gameHint').textContent=
+    collected===5?'Sve svjetlosti su pronađene. ❤️':'Još malo...';
+   sparkle(pos[0],pos[1]);
+   if(collected===5){
+    gameActive=false;
+    setTimeout(()=>go('memories'),1200);
    }
   };
-  area.appendChild(h);
-  hearts.push(h);
+  area.appendChild(orb);
+ });
+}
+
+function sparkle(x,y){
+ const area=document.getElementById('gameArea');
+ for(let i=0;i<8;i++){
+  let e=document.createElement('span');
+  e.textContent='✦';
+  e.style.position='absolute';
+  e.style.left=x+'%';
+  e.style.top=y+'%';
+  e.style.color='#ffb3f1';
+  e.style.pointerEvents='none';
+  e.style.transition='1s';
+  area.appendChild(e);
+  setTimeout(()=>{
+   e.style.transform='translate('+((Math.random()-.5)*100)+'px,'+((Math.random()-.5)*100)+'px)';
+   e.style.opacity='0';
+  },50);
+  setTimeout(()=>e.remove(),1100);
  }
 }
 
-let messages=[
- "Da mogu birati jedan trenutak koji želim da ponovim, vjerovatno bih izabrao neki u kojem smo zajedno. ❤️",
- "Ne znam kako ti to uspijeva, ali čak i običan dan uz tebe postane poseban.",
- "Ovo nije samo igrica. Svaki njen dio napravljen je sa jednom osobom na umu. Tobom. ❤️"
+/* GALAXY */
+const starMessages=[
+ "Što škodis kad ti pije. ❤️",
+ "Taj parfem će me ubiti.",
+ "Neke stvari jednostavno želim da traju malo duže."
 ];
-let revealed=[];
+let discovered=[];
 
-function reveal(i){
- if(revealed.includes(i))return;
- revealed.push(i);
- document.getElementById('starMessage').textContent=messages[i];
- if(revealed.length===3){
-  document.getElementById('galaxyNext').style.display='inline-block';
+function memory(i){
+ if(discovered.includes(i))return;
+ discovered.push(i);
+ document.getElementById('starText').textContent=starMessages[i];
+ document.getElementById('starCount').textContent=discovered.length+' / 3 otkrivene';
+ if(discovered.length===3){
+  document.getElementById('memNext').classList.remove('hidden');
  }
 }
 
-let letterText=
-"Švrćo... ❤️\n\n" +
-"Možda ovo nije najobičniji način da nekome postaviš jedno pitanje, ali želio sam da napravim nešto što će biti samo tvoje.\n\n"+
-"Ne znam uvijek kako da kažem sve što osjećam, ali znam da mi tvoje prisustvo znači mnogo. Tvoj osmijeh, naši razgovori, sitnice koje možda ni ne primijetiš... sve to ima posebno mjesto kod mene.\n\n"+
-"Zato sam napravio ovaj mali svijet. Da ti pokažem koliko mi je stalo, na način koji ćeš možda pamtiti.\n\n"+
-"I sada... imam jedno pitanje. ❤️";
+/* LETTER */
+const letterText=
+"Švrćo... ❤️\n\n"+
+"Ne znam da li postoji savršen način da se nekome pokaže koliko ti znači, pa sam odlučio da pokušam da napravim jedan mali svemir.\n\n"+
+"Možda nijesam uvijek najbolji u tome da kažem sve što osjećam. Ali postoje trenuci, sitnice i pogledi koji mi ostanu u glavi mnogo duže nego što očekujem.\n\n"+
+"Postoje noći koje bih volio da ponovim. Postoje mirisi koje ne zaboraviš. Postoje razgovori zbog kojih ne primijetiš koliko je sati.\n\n"+
+"I postoji ta želja da jednog dana, ili mnogo dana, opet zajedno čekamo izlazak Sunca.\n\n"+
+"Da zajedno čuvamo noć od budnih (:\n\n"+
+"Ne tražim savršenstvo. Samo bih volio da zajedno pravimo neke naše male, lijepe stvari.\n\n"+
+"Zato imam jedno pitanje. ❤️";
 
 let letterOpened=false;
-
 function openLetter(){
  if(letterOpened)return;
  letterOpened=true;
- document.getElementById('letterBtn').style.display='none';
- let el=document.getElementById('letter');
+ document.getElementById('envelope').style.display='none';
+ document.getElementById('envelopeHint').textContent='❤️';
+ const el=document.getElementById('typed');
  let i=0;
  function type(){
   if(i<letterText.length){
-   el.textContent+=letterText.charAt(i);
+   el.textContent+=letterText[i];
    i++;
-   setTimeout(type,35);
+   setTimeout(type,24);
   }else{
-   document.getElementById('finalBtn').style.display='inline-block';
+   document.getElementById('letterNext').classList.remove('hidden');
   }
  }
  type();
 }
 
-function yes(){
+/* ENDING */
+function answer(){
  go('ending');
- confetti();
+ rain();
 }
 
-function confetti(){
- let area=document.getElementById('celebration');
+function rain(){
+ const area=document.getElementById('celebration');
  area.innerHTML='';
- let symbols=['❤️','💖','💕','✨','💗','🌸'];
- for(let i=0;i<100;i++){
-  let e=document.createElement('span');
-  e.className='confetti';
-  e.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+ const icons=['❤️','💖','💗','✨','💕','🌸','💫'];
+ for(let i=0;i<160;i++){
+  const e=document.createElement('div');
+  e.className='fall';
+  e.textContent=icons[Math.floor(Math.random()*icons.length)];
   e.style.left=Math.random()*100+'%';
-  e.style.animationDuration=(2+Math.random()*4)+'s';
-  e.style.fontSize=(14+Math.random()*24)+'px';
-  e.style.animationDelay=Math.random()*2+'s';
+  e.style.fontSize=(14+Math.random()*25)+'px';
+  e.style.animationDuration=(3+Math.random()*6)+'s';
+  e.style.animationDelay=Math.random()*3+'s';
   area.appendChild(e);
  }
 }
+
+/* AMBIENT SYNTH */
+let audioCtx=null;
+let musicOn=false;
+let oscillators=[];
+let gainNode=null;
+
+document.getElementById('music').onclick=()=>{
+ if(!musicOn){
+  try{
+   audioCtx=new(window.AudioContext||window.webkitAudioContext)();
+   gainNode=audioCtx.createGain();
+   gainNode.gain.value=.025;
+   gainNode.connect(audioCtx.destination);
+   [174.61,261.63,349.23].forEach(freq=>{
+    let osc=audioCtx.createOscillator();
+    osc.type='sine';
+    osc.frequency.value=freq;
+    osc.connect(gainNode);
+    osc.start();
+    oscillators.push(osc);
+   });
+   musicOn=true;
+   document.getElementById('music').textContent='♫';
+  }catch(e){
+   document.getElementById('music').textContent='×';
+  }
+ }else{
+  oscillators.forEach(o=>o.stop());
+  oscillators=[];
+  audioCtx.close();
+  musicOn=false;
+  document.getElementById('music').textContent='♫';
+ }
+};
 </script>
 </body>
 </html>
