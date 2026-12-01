@@ -8,468 +8,557 @@
 <title>Švrćo</title>
 
 <style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+*{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --pink:#ff9fc7;
+  --purple:#b9a2ff;
+  --white:#f8f1ff;
 }
 
-:root {
-  --pink: #ff8fb8;
-  --purple: #a88cff;
-  --white: #f8f2ff;
+body{
+  background:#080817;
+  color:var(--white);
+  font-family:Georgia,"Times New Roman",serif;
+  overflow-x:hidden;
+  min-height:100vh;
 }
 
-body {
-  background: #080817;
-  color: var(--white);
-  font-family: Georgia, "Times New Roman", serif;
-  overflow-x: hidden;
-  min-height: 100vh;
+#sky{
+  position:fixed;
+  inset:0;
+  overflow:hidden;
+  pointer-events:none;
+  z-index:0;
 }
 
-button {
-  font-family: inherit;
+.sky-star{
+  position:absolute;
+  border-radius:50%;
+  background:white;
+  animation:twinkle ease-in-out infinite alternate;
 }
 
-#stars {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  overflow: hidden;
+@keyframes twinkle{
+  from{opacity:.15;transform:scale(.7)}
+  to{opacity:1;transform:scale(1.3)}
 }
 
-.star {
-  position: absolute;
-  background: white;
-  border-radius: 50%;
-  animation: twinkle infinite alternate;
+.screen{
+  position:relative;
+  z-index:1;
+  display:none;
+  min-height:100svh;
+  width:100%;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  text-align:center;
+  padding:30px 20px;
 }
 
-@keyframes twinkle {
-  from { opacity: .15; transform: scale(.7); }
-  to { opacity: 1; transform: scale(1.4); }
+.screen.active{
+  display:flex;
+  animation:fadeIn 1s ease;
 }
 
-.screen {
-  position: relative;
-  z-index: 1;
-  min-height: 100svh;
-  display: none;
-  align-items: center;
-  justify-content: center;
-  flex-direction: column;
-  text-align: center;
-  padding: 30px 22px;
+@keyframes fadeIn{
+  from{opacity:0;transform:translateY(12px)}
+  to{opacity:1;transform:translateY(0)}
 }
 
-.screen.active {
-  display: flex;
-  animation: enter 1s ease;
+h1{
+  font-size:clamp(42px,9vw,82px);
+  font-weight:normal;
+  letter-spacing:2px;
+  color:#fff0fa;
+  text-shadow:0 0 30px #ff8fb855;
 }
 
-@keyframes enter {
-  from { opacity: 0; transform: translateY(15px); }
-  to { opacity: 1; transform: translateY(0); }
+h2{
+  font-weight:normal;
+  font-size:clamp(27px,6vw,48px);
+  line-height:1.4;
+  margin-bottom:22px;
 }
 
-h1 {
-  font-size: clamp(40px, 9vw, 78px);
-  font-weight: normal;
-  letter-spacing: 2px;
-  color: #fff2fa;
-  text-shadow: 0 0 30px #ff8fb855;
+p{
+  font-size:18px;
+  line-height:1.9;
 }
 
-h2 {
-  font-size: clamp(28px, 6vw, 48px);
-  font-weight: normal;
-  margin-bottom: 25px;
+.eyebrow{
+  text-transform:uppercase;
+  letter-spacing:4px;
+  color:var(--pink);
+  font-size:12px;
+  margin-bottom:20px;
 }
 
-p {
-  line-height: 1.9;
-  font-size: 18px;
+.sub{
+  color:#c9b9e8;
+  margin:20px auto 30px;
+  max-width:650px;
 }
 
-.subtitle {
-  color: #c6b9e9;
-  margin: 22px 0 30px;
-  max-width: 650px;
+.panel{
+  width:min(760px,100%);
+  padding:clamp(25px,6vw,55px);
+  border:1px solid #ffffff16;
+  border-radius:30px;
+  background:#ffffff08;
+  backdrop-filter:blur(12px);
+  box-shadow:0 0 80px #8b65ff10;
 }
 
-button.main {
-  background: linear-gradient(135deg, #ff8fb8, #a88cff);
-  color: #160e26;
-  border: none;
-  border-radius: 50px;
-  padding: 16px 30px;
-  font-size: 17px;
-  cursor: pointer;
-  transition: .3s;
-  box-shadow: 0 0 25px #b68aff44;
+button{
+  font-family:inherit;
 }
 
-button.main:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 0 40px #b68aff88;
+.btn{
+  border:none;
+  border-radius:50px;
+  padding:15px 28px;
+  font-size:17px;
+  cursor:pointer;
+  transition:.3s;
+  margin-top:25px;
 }
 
-button.secondary {
-  border: 1px solid #ffffff55;
-  background: #ffffff08;
-  color: white;
-  border-radius: 40px;
-  padding: 12px 24px;
-  font-size: 16px;
-  cursor: pointer;
-  transition: .3s;
-  margin-top: 22px;
+.btn-main{
+  background:linear-gradient(135deg,#ff9fc7,#b9a2ff);
+  color:#170d27;
+  box-shadow:0 0 30px #b68aff30;
 }
 
-button.secondary:hover {
-  background: #ffffff20;
+.btn-main:hover{
+  transform:translateY(-3px);
+  box-shadow:0 0 40px #b68aff80;
 }
 
-.eyebrow {
-  color: var(--pink);
-  text-transform: uppercase;
-  letter-spacing: 4px;
-  font-size: 12px;
-  margin-bottom: 20px;
+.btn-secondary{
+  background:#ffffff08;
+  border:1px solid #ffffff40;
+  color:white;
 }
 
-.glass {
-  width: min(750px, 100%);
-  border: 1px solid #ffffff15;
-  border-radius: 30px;
-  background: #ffffff08;
-  backdrop-filter: blur(10px);
-  padding: clamp(25px, 6vw, 55px);
-  box-shadow: 0 0 70px #8c65ff10;
+.btn-secondary:hover{
+  background:#ffffff18;
 }
 
-.heart {
-  position: fixed;
-  pointer-events: none;
-  animation: heartFloat 3s linear forwards;
-  z-index: 10;
+.footer{
+  color:#a99abb;
+  font-size:13px;
+  margin-top:25px;
 }
 
-@keyframes heartFloat {
-  0% { opacity: 1; transform: translateY(0) scale(.5); }
-  100% { opacity: 0; transform: translateY(-220px) scale(1.5); }
+/* FLOATING HEARTS */
+
+.floating{
+  position:fixed;
+  pointer-events:none;
+  z-index:20;
+  animation:floatUp 3s forwards ease-out;
 }
 
-
-/* MINI IGRA */
-
-const gameArea = document.getElementById("gameArea");
-let collected = 0;
-
-function createGame() {
-  gameArea.innerHTML = "";
-
-  // Ravnomjerno raspoređene pozicije po prostoru igre
-  const positions = [
-    { x: 12, y: 15 },
-    { x: 72, y: 18 },
-    { x: 42, y: 35 },
-    { x: 18, y: 62 },
-    { x: 78, y: 60 },
-    { x: 45, y: 78 },
-    { x: 88, y: 38 }
-  ];
-
-  // Nasumično mijenjamo redosljed pozicija
-  positions.sort(() => Math.random() - 0.5);
-
-  positions.forEach((pos) => {
-    const h = document.createElement("div");
-    h.className = "gameHeart";
-    h.innerText = "💗";
-
-    h.style.left = pos.x + "%";
-    h.style.top = pos.y + "%";
-
-    h.style.transform = "translate(-50%, -50%)";
-
-    h.onclick = function(e) {
-      e.stopPropagation();
-
-      if (h.dataset.caught) return;
-
-      h.dataset.caught = "1";
-      h.style.transition = "all .4s";
-      h.style.transform = "translate(-50%, -50%) scale(2)";
-      h.style.opacity = "0";
-
-      collected++;
-
-      document.getElementById("score").innerText =
-        collected + " / 7";
-
-      setTimeout(() => h.remove(), 400);
-
-      if (collected === 7) {
-        document.getElementById("gameHint").innerText =
-          "Misija uspješno završena. Znao sam da ćeš ih pronaći. ❤️";
-
-        document.getElementById("gameNext").style.display =
-          "inline-block";
-      }
-    };
-
-    gameArea.appendChild(h);
-  });
+@keyframes floatUp{
+  0%{opacity:1;transform:translateY(0) scale(.5)}
+  100%{opacity:0;transform:translateY(-200px) scale(1.4)}
 }
 
-createGame();
+/* GAME */
 
-/* Zvijezde */
-
-.starCard {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 100px;
-  height: 100px;
-  margin: 10px;
-  border: 1px solid #ffffff20;
-  border-radius: 50%;
-  background: #ffffff05;
-  cursor: pointer;
-  font-size: 36px;
-  transition: .4s;
+#gameArea{
+  position:relative;
+  width:100%;
+  height:380px;
+  max-height:55vh;
+  min-height:280px;
+  margin:25px auto 15px;
+  overflow:hidden;
+  border:1px solid #ffffff25;
+  border-radius:25px;
+  background:
+    radial-gradient(ellipse at 30% 30%,#30234f 0%,transparent 45%),
+    radial-gradient(ellipse at 80% 70%,#3a214b 0%,transparent 45%),
+    linear-gradient(180deg,#0b0b21,#17152f);
+  touch-action:manipulation;
 }
 
-.starCard:hover {
-  transform: scale(1.15);
-  background: #ffffff15;
-  box-shadow: 0 0 35px #d9b5ff55;
+.game-heart{
+  position:absolute;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:44px;
+  height:44px;
+  font-size:27px;
+  cursor:pointer;
+  user-select:none;
+  -webkit-tap-highlight-color:transparent;
+  transition:transform .2s,opacity .3s;
+  animation:heartBob 2s ease-in-out infinite alternate;
 }
 
-#starMessage {
-  min-height: 90px;
-  margin-top: 25px;
-  color: #ffb9d4;
-  font-style: italic;
+.game-heart:hover{
+  transform:scale(1.3);
 }
 
-/* Pismo */
-
-.letter {
-  white-space: pre-wrap;
-  text-align: left;
-  line-height: 2;
-  font-size: 19px;
-  color: #f7eaff;
-  min-height: 240px;
+@keyframes heartBob{
+  from{margin-top:-3px}
+  to{margin-top:3px}
 }
 
-/* Zalazak sunca */
+.game-heart.found{
+  opacity:0;
+  transform:scale(2);
+  pointer-events:none;
+}
 
-.sunset {
-  position: relative;
-  height: 240px;
-  width: min(600px, 100%);
-  margin: 30px auto;
-  overflow: hidden;
-  border-radius: 20px;
-  background: linear-gradient(
+.game-heart.hiddenHeart{
+  opacity:.17;
+  filter:saturate(.5);
+}
+
+.game-heart.hiddenHeart:hover{
+  opacity:.8;
+}
+
+#score{
+  color:var(--pink);
+  font-size:20px;
+  margin-top:15px;
+}
+
+#gameHint{
+  color:#cbb9e9;
+  font-size:16px;
+}
+
+/* STARS */
+
+.starGrid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(100px,1fr));
+  gap:25px;
+  width:min(440px,100%);
+  margin:30px auto;
+}
+
+.starItem{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  min-height:135px;
+  cursor:pointer;
+  border:1px solid #ffffff18;
+  border-radius:25px;
+  background:linear-gradient(145deg,#ffffff05,#ffffff0b);
+  transition:.35s;
+  padding:15px;
+}
+
+.starItem:hover{
+  transform:translateY(-5px);
+  border-color:#d6b5ff80;
+  box-shadow:0 0 30px #b68aff22;
+}
+
+.starIcon{
+  font-size:45px;
+  color:#f5dbff;
+  text-shadow:0 0 20px #bca0ff;
+  animation:starPulse 3s infinite alternate;
+}
+
+@keyframes starPulse{
+  from{transform:scale(.9);opacity:.7}
+  to{transform:scale(1.15);opacity:1}
+}
+
+.starItem.done .starIcon{
+  color:#ffb9d5;
+  text-shadow:0 0 30px #ff8fb8;
+}
+
+.starLabel{
+  margin-top:12px;
+  color:#c9b9e8;
+  font-size:14px;
+}
+
+#starMessage{
+  min-height:100px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#ffb9d5;
+  font-style:italic;
+  line-height:1.8;
+  padding:15px;
+}
+
+#starsNext{
+  display:none;
+}
+
+/* LETTER */
+
+.letter{
+  text-align:left;
+  white-space:pre-wrap;
+  line-height:2;
+  font-size:19px;
+  color:#f7eaff;
+  min-height:220px;
+}
+
+/* SUNSET */
+
+.sunset{
+  width:min(600px,100%);
+  height:250px;
+  position:relative;
+  margin:25px auto;
+  overflow:hidden;
+  border-radius:22px;
+  background:linear-gradient(
     to bottom,
-    #1c1640,
-    #75517f,
-    #e28c91,
-    #f9b48b
+    #19143d,
+    #6c4a79,
+    #e58a92,
+    #ffbe94
   );
 }
 
-.sun {
-  position: absolute;
-  width: 120px;
-  height: 120px;
-  border-radius: 50%;
-  background: #ffe5b3;
-  box-shadow: 0 0 50px #ffd5a777;
-  bottom: 55px;
-  left: calc(50% - 60px);
+.sun{
+  width:125px;
+  height:125px;
+  border-radius:50%;
+  background:#ffe6b8;
+  box-shadow:0 0 55px #ffdaa588;
+  position:absolute;
+  left:calc(50% - 62px);
+  bottom:55px;
 }
 
-.horizon {
-  position: absolute;
-  bottom: 0;
-  height: 70px;
-  width: 100%;
-  background: linear-gradient(180deg, #3b2852, #131322);
-  clip-path: polygon(0 45%, 15% 30%, 32% 60%, 48% 20%,
-  65% 55%, 82% 35%, 100% 55%, 100% 100%, 0 100%);
+.mountains{
+  position:absolute;
+  bottom:0;
+  width:100%;
+  height:95px;
+  background:#211a39;
+  clip-path:polygon(
+    0 50%,15% 30%,29% 65%,46% 20%,
+    60% 55%,75% 28%,90% 65%,100% 45%,
+    100% 100%,0 100%
+  );
 }
 
-/* Dugmad za pitanje */
-
-.answerArea {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 15px;
-  margin-top: 30px;
+.mountains2{
+  position:absolute;
+  bottom:0;
+  width:100%;
+  height:60px;
+  background:#101020;
+  clip-path:polygon(
+    0 30%,18% 65%,40% 20%,60% 60%,
+    78% 35%,100% 55%,100% 100%,0 100%
+  );
 }
 
-/* Kraj */
+/* FINALE */
 
-.finalHeart {
-  font-size: 80px;
-  animation: pulse 1.5s infinite;
-  margin-bottom: 25px;
+.finalHeart{
+  font-size:80px;
+  margin-bottom:20px;
+  animation:pulse 1.5s infinite;
 }
 
-@keyframes pulse {
-  0%,100% { transform: scale(1); }
-  50% { transform: scale(1.15); }
+@keyframes pulse{
+  0%,100%{transform:scale(1)}
+  50%{transform:scale(1.15)}
 }
 
-.footer {
-  color: #a99abb;
-  font-size: 13px;
-  margin-top: 30px;
+.answerRow{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:12px;
+  margin-top:25px;
 }
 
-@media (max-width: 500px) {
-  p { font-size: 16px; }
-  .starCard {
-    width: 75px;
-    height: 75px;
-    font-size: 28px;
-    margin: 7px;
-  }
-  #gameArea { height: 300px; }
-  .letter { font-size: 17px; }
+#noBtn{
+  position:relative;
+}
+
+#finalMessage{
+  color:#ffb9d5;
+  margin-top:20px;
+}
+
+@media(max-width:500px){
+  p{font-size:16px}
+  .letter{font-size:17px}
+  #gameArea{height:340px}
+  .starGrid{gap:15px}
+  .starItem{min-height:115px}
 }
 </style>
 </head>
 
 <body>
 
-<div id="stars"></div>
+<div id="sky"></div>
 
-<!-- SCENA 1 -->
+<!-- 1: UVOD -->
 
 <section class="screen active" id="s1">
   <div class="eyebrow">Jedna mala galaksija</div>
   <h1>Švrćo</h1>
-  <p class="subtitle">
+
+  <p class="sub">
     Neke stvari ne mogu da se objasne.<br>
     Neke se jednostavno osjete.
   </p>
-  <button class="main" onclick="go('s2')">
+
+  <button class="btn btn-main" onclick="go('s2')">
     Otvori naš mali svemir ✨
   </button>
-  <div class="footer">Psst... ovo je samo za tebe.</div>
+
+  <div class="footer">
+    Psst... ovo je samo za tebe.
+  </div>
 </section>
 
-<!-- SCENA 2 -->
+<!-- 2: UVOD U PRIČU -->
 
 <section class="screen" id="s2">
-  <div class="glass">
+  <div class="panel">
     <div class="eyebrow">Prije svega</div>
     <h2>Jedno malo pravilo</h2>
+
     <p>
       U ovom svemiru nema žurbe.<br>
       Nema obaveza.<br>
       Samo ti, nekoliko zvijezda<br>
       i nekoliko stvari koje želim da ti kažem.
     </p>
-    <button class="main" style="margin-top:30px"
-      onclick="go('s3')">
+
+    <button class="btn btn-main" onclick="go('s3')">
       Nastavi ✦
     </button>
   </div>
 </section>
 
-<!-- SCENA 3: MINI IGRA -->
+<!-- 3: IGRA SA SRCIMA -->
 
 <section class="screen" id="s3">
-  <div class="glass">
+  <div class="panel">
     <div class="eyebrow">Prva misija</div>
-    <h2>Uhvati 7 srca</h2>
+    <h2>Pronađi 7 srca</h2>
+
     <p>
-      Negdje među ovim zvijezdama<br>
-      sakrilo se nekoliko srca.<br>
-      Pokušaj da ih pronađeš.
+      Negdje među zvijezdama sakrilo se<br>
+      sedam malih srca.<br>
+      Svako je na svom mjestu.<br>
+      Možeš li pronaći baš sva?
     </p>
 
     <div id="score">0 / 7</div>
+
     <div id="gameArea"></div>
 
-    <p id="gameHint" style="margin-top:20px;color:#cbb9e9">
-      Klikni na srca koja pronađeš.
+    <p id="gameHint">
+      Istraži prostor. Klikni na svako srce.
     </p>
 
-    <button class="secondary" id="gameNext"
+    <button class="btn btn-main" id="gameNext"
       style="display:none" onclick="go('s4')">
-      Pronašla si ih. Nastavi ❤️
+      Pronašla si sva. Nastavi ❤️
     </button>
   </div>
 </section>
 
-<!-- SCENA 4: ZVIJEZDE -->
+<!-- 4: ZVIJEZDE -->
 
 <section class="screen" id="s4">
-  <div class="glass">
+  <div class="panel">
     <div class="eyebrow">Mali podsjetnici</div>
-    <h2>Dodirni zvijezdu</h2>
+    <h2>Četiri zvijezde</h2>
+
     <p>
-      Svaka skriva nešto što mi padne na pamet
-      kada pomislim na tebe.
+      Svaka zvijezda skriva nešto.<br>
+      Dodirni ih jednu po jednu.
     </p>
 
-    <div style="margin-top:30px">
-      <div class="starCard" onclick="showStar(0)">✦</div>
-      <div class="starCard" onclick="showStar(1)">✧</div>
-      <div class="starCard" onclick="showStar(2)">✦</div>
-      <div class="starCard" onclick="showStar(3)">✧</div>
+    <div class="starGrid">
+
+      <div class="starItem" id="star0" onclick="revealStar(0)">
+        <div class="starIcon">✦</div>
+        <div class="starLabel">Prva zvijezda</div>
+      </div>
+
+      <div class="starItem" id="star1" onclick="revealStar(1)">
+        <div class="starIcon">✧</div>
+        <div class="starLabel">Druga zvijezda</div>
+      </div>
+
+      <div class="starItem" id="star2" onclick="revealStar(2)">
+        <div class="starIcon">✦</div>
+        <div class="starLabel">Treća zvijezda</div>
+      </div>
+
+      <div class="starItem" id="star3" onclick="revealStar(3)">
+        <div class="starIcon">✧</div>
+        <div class="starLabel">Četvrta zvijezda</div>
+      </div>
+
     </div>
 
     <div id="starMessage">
-      <span style="color:#bca9db">
-        Čekaju te četiri male tajne.
-      </span>
+      Četiri zvijezde. Četiri male tajne.
     </div>
 
-    <button class="main" onclick="go('s5')">
-      Vrijeme je za pismo 💌
+    <button class="btn btn-main" id="starsNext"
+      onclick="go('s5')">
+      Nastavi ka pismu 💌
     </button>
+
+    <p id="starProgress" style="color:#cbb9e9;font-size:14px">
+      Otkriveno: 0 / 4
+    </p>
   </div>
 </section>
 
-<!-- SCENA 5: PISMO -->
+<!-- 5: PISMO 3.0 -->
 
 <section class="screen" id="s5">
-  <div class="glass">
+  <div class="panel">
     <div class="eyebrow">Nekoliko riječi</div>
     <h2>Za Švrćo</h2>
 
     <div class="letter" id="typed"></div>
 
-    <button class="secondary" id="letterNext"
+    <button class="btn btn-secondary" id="letterNext"
       style="display:none" onclick="go('s6')">
       Još nešto... 🌙
     </button>
   </div>
 </section>
 
-<!-- SCENA 6: ZALAZAK -->
+<!-- 6: IZMEĐU NOĆI I JUTRA 3.0 -->
 
 <section class="screen" id="s6">
-  <div class="glass">
+  <div class="panel">
     <div class="eyebrow">Jedna želja</div>
     <h2>Negdje između noći i jutra</h2>
 
     <div class="sunset">
       <div class="sun"></div>
-      <div class="horizon"></div>
+      <div class="mountains"></div>
+      <div class="mountains2"></div>
     </div>
 
     <p>
@@ -477,48 +566,76 @@ createGame();
       Da zajedno čuvamo noć od budnih (:
     </p>
 
-    <p style="color:#ffb6d5;margin-top:25px">
+    <p style="color:#ffb6d5;margin-top:20px">
       I da ne moramo uvijek imati plan.
     </p>
 
-    <button class="main" style="margin-top:30px"
-      onclick="go('s7')">
+    <button class="btn btn-main" onclick="go('s7')">
+      Nastavi ❤️
+    </button>
+  </div>
+</section>
+
+<!-- 7: PRETPOSLJEDNJA STRANICA -->
+
+<section class="screen" id="s7">
+  <div class="panel">
+    <div class="eyebrow">Jedna stvar koju znam</div>
+
+    <h2>
+      Najljepše stvari<br>
+      ne moraju biti velike.
+    </h2>
+
+    <p>
+      Ponekad su to samo dva čovjeka,<br>
+      koji se pronađu u pravom trenutku,<br>
+      i požele da ne žure nigdje.
+    </p>
+
+    <p style="color:#ffb9d5;margin-top:25px">
+      Možda je upravo to ono što vrijedi.
+    </p>
+
+    <button class="btn btn-main" onclick="go('s8')">
       Posljednje pitanje ✨
     </button>
   </div>
 </section>
 
-<!-- SCENA 7: PITANJE -->
+<!-- 8: ZAVRŠNA STRANICA -->
 
-<section class="screen" id="s7">
-  <div class="glass">
+<section class="screen" id="s8">
+  <div class="panel">
     <div class="eyebrow">Nešto što želim da te pitam</div>
 
-    <h2 style="line-height:1.5">
+    <h2>
       Švrćo,<br>
       hoćeš li da mi<br>
       budeš djevojka?
     </h2>
 
-    <div class="answerArea">
-      <button class="main" onclick="yes()">
+    <div class="answerRow">
+      <button class="btn btn-main" onclick="yes()">
         Hoću ❤️
       </button>
 
-      <button class="secondary" onclick="maybe()">
+      <button class="btn btn-secondary" id="noBtn"
+        onclick="maybe()">
         A šta ako kažem možda?
       </button>
     </div>
 
-    <p id="answerHint" style="margin-top:25px;color:#ffb6d5"></p>
+    <p id="finalMessage"></p>
   </div>
 </section>
 
-<!-- SCENA 8: FINALE -->
+<!-- 9: FINALE -->
 
-<section class="screen" id="s8">
-  <div class="glass">
+<section class="screen" id="s9">
+  <div class="panel">
     <div class="finalHeart">❤️</div>
+
     <div class="eyebrow">Kraj ove priče... ili početak?</div>
 
     <h1>Ti i ja.</h1>
@@ -537,147 +654,220 @@ createGame();
       onda je to ideja da je dijelimo.
     </p>
 
-    <button class="secondary" onclick="restart()">
+    <button class="btn btn-secondary" onclick="restart()">
       Ponovo prošetaj kroz naš svemir ✦
     </button>
   </div>
 </section>
 
 <script>
+
 /* ZVJEZDANO NEBO */
 
-const stars = document.getElementById("stars");
+const sky = document.getElementById("sky");
 
-for (let i = 0; i < 150; i++) {
-  const star = document.createElement("div");
-  star.className = "star";
-  star.style.left = Math.random() * 100 + "%";
-  star.style.top = Math.random() * 100 + "%";
-  const size = Math.random() * 3 + 1;
-  star.style.width = size + "px";
-  star.style.height = size + "px";
-  star.style.animationDuration = (Math.random() * 3 + 1) + "s";
-  stars.appendChild(star);
+for(let i=0;i<170;i++){
+  const star=document.createElement("div");
+  star.className="sky-star";
+
+  star.style.left=Math.random()*100+"%";
+  star.style.top=Math.random()*100+"%";
+
+  const size=Math.random()*3+1;
+  star.style.width=size+"px";
+  star.style.height=size+"px";
+
+  star.style.animationDuration=(Math.random()*4+1)+"s";
+
+  sky.appendChild(star);
 }
 
 /* NAVIGACIJA */
 
-function go(id) {
-  document.querySelectorAll(".screen").forEach(s => {
-    s.classList.remove("active");
+let letterStarted=false;
+
+function go(id){
+  document.querySelectorAll(".screen").forEach(screen=>{
+    screen.classList.remove("active");
   });
 
   document.getElementById(id).classList.add("active");
 
-  if (id === "s5" && !letterStarted) {
-    letterStarted = true;
+  if(id==="s5" && !letterStarted){
+    letterStarted=true;
     typeLetter();
   }
 }
 
-/* SRCA */
+/* FLOATING HEARTS */
 
-function floatingHeart(x, y) {
-  const heart = document.createElement("div");
-  heart.className = "heart";
-  heart.innerText = ["❤️","💗","💕","💖","♥"][Math.floor(Math.random()*5)];
-  heart.style.left = x + "px";
-  heart.style.top = y + "px";
-  heart.style.fontSize = (Math.random() * 20 + 20) + "px";
-  document.body.appendChild(heart);
+function floatingHeart(x,y){
+  const h=document.createElement("div");
+  h.className="floating";
+  h.innerText=["❤️","💗","💕","💖","♥"][Math.floor(Math.random()*5)];
 
-  setTimeout(() => heart.remove(), 3000);
+  h.style.left=x+"px";
+  h.style.top=y+"px";
+  h.style.fontSize=(Math.random()*20+20)+"px";
+
+  document.body.appendChild(h);
+
+  setTimeout(()=>h.remove(),3000);
 }
 
-document.addEventListener("click", function(e) {
-  if (Math.random() < .20) {
-    floatingHeart(e.clientX, e.clientY);
+document.addEventListener("click",e=>{
+  if(Math.random()<.18){
+    floatingHeart(e.clientX,e.clientY);
   }
 });
 
-/* MINI IGRA */
+/* IGRA SA SRCIMA */
 
-const gameArea = document.getElementById("gameArea");
-let collected = 0;
-let heartPositions = [];
+/*
+  Koristimo 3x3 mrežu prostornih zona.
+  Sedam zona se nasumično bira.
+  Srce je centrirano u svojoj zoni.
+  Time se izbjegava naguravanje i izlazak
+  srca van površine igre.
+*/
 
-function createGame() {
-  gameArea.innerHTML = "";
-  heartPositions = [];
+const gameArea=document.getElementById("gameArea");
+let collected=0;
 
-  for (let i = 0; i < 7; i++) {
-    let x, y, attempts = 0;
+function createGame(){
 
-    do {
-      x = Math.random() * (gameArea.clientWidth - 40);
-      y = Math.random() * (gameArea.clientHeight - 40);
-      attempts++;
-    } while (
-      heartPositions.some(p =>
-        Math.abs(p.x-x) < 55 && Math.abs(p.y-y) < 55
-      ) && attempts < 100
-    );
+  gameArea.innerHTML="";
+  collected=0;
 
-    heartPositions.push({x,y});
+  document.getElementById("score").innerText="0 / 7";
+  document.getElementById("gameNext").style.display="none";
+  document.getElementById("gameHint").innerText=
+    "Istraži prostor. Klikni na svako srce.";
 
-    const h = document.createElement("div");
-    h.className = "gameHeart";
-    h.innerText = "💗";
-    h.style.left = x + "px";
-    h.style.top = y + "px";
+  const cells=[
+    [16.5,16.5],
+    [50,16.5],
+    [83.5,16.5],
+    [16.5,50],
+    [50,50],
+    [83.5,50],
+    [16.5,83.5],
+    [50,83.5],
+    [83.5,83.5]
+  ];
 
-    h.onclick = function(e) {
+  // Nasumično miješanje zona
+
+  for(let i=cells.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [cells[i],cells[j]]=[cells[j],cells[i]];
+  }
+
+  // Biramo 7 od 9 zona
+
+  const chosen=cells.slice(0,7);
+
+  chosen.forEach((pos,index)=>{
+
+    const heart=document.createElement("div");
+    heart.className="game-heart hiddenHeart";
+    heart.innerText="💗";
+
+    heart.style.left=pos[0]+"%";
+    heart.style.top=pos[1]+"%";
+
+    heart.style.transform="translate(-50%,-50%)";
+    heart.style.animationDelay=(index*.15)+"s";
+
+    heart.setAttribute("role","button");
+    heart.setAttribute("aria-label","Skriveno srce");
+    heart.setAttribute("tabindex","0");
+
+    heart.onclick=function(e){
       e.stopPropagation();
-      if (h.dataset.caught) return;
-      h.dataset.caught = "1";
-      h.style.transition = "all .4s";
-      h.style.transform = "scale(2)";
-      h.style.opacity = "0";
+
+      if(heart.dataset.found)return;
+
+      heart.dataset.found="1";
+      heart.classList.remove("hiddenHeart");
+      heart.classList.add("found");
+
       collected++;
-      document.getElementById("score").innerText = collected + " / 7";
 
-      setTimeout(() => h.remove(), 400);
+      document.getElementById("score").innerText=
+        collected+" / 7";
 
-      if (collected === 7) {
-        document.getElementById("gameHint").innerText =
-          "Misija uspješno završena. Znao sam da ćeš ih pronaći. ❤️";
-        document.getElementById("gameNext").style.display = "inline-block";
+      floatingHeart(
+        e.clientX || window.innerWidth/2,
+        e.clientY || window.innerHeight/2
+      );
+
+      setTimeout(()=>heart.remove(),350);
+
+      if(collected===7){
+        document.getElementById("gameHint").innerText=
+          "Pronašla si svih 7! Svako srce je na svom mjestu. ❤️";
+
+        document.getElementById("gameNext").style.display=
+          "inline-block";
       }
     };
 
-    gameArea.appendChild(h);
-  }
+    heart.onkeydown=function(e){
+      if(e.key==="Enter" || e.key===" "){
+        e.preventDefault();
+        heart.click();
+      }
+    };
+
+    gameArea.appendChild(heart);
+  });
 }
 
 createGame();
 
-/* ZVIJEZDE */
+/* ZVIJEZDE - OBAVEZNO SVE 4 */
 
-const starMessages = [
-  "Što škodis kad ti pije. ❤️",
+const starMessages=[
+  "Što škodis kad ti pije ❤️",
   "Taj parfem će me ubiti.",
   "Neke večeri su ljepše samo zato što si ti u njima.",
   "Da zajedno čuvamo noć od budnih (:"
 ];
 
-let clickedStars = [];
+let starsFound=[];
 
-function showStar(i) {
-  document.getElementById("starMessage").innerText = starMessages[i];
+function revealStar(i){
 
-  if (!clickedStars.includes(i)) {
-    clickedStars.push(i);
-  }
+  if(starsFound.includes(i))return;
 
-  if (clickedStars.length === 4) {
-    document.getElementById("starMessage").innerText =
-      "Pronašla si sve četiri. Ali postoji još jedna stvar koju želim da ti kažem...";
+  starsFound.push(i);
+
+  const item=document.getElementById("star"+i);
+  item.classList.add("done");
+
+  item.querySelector(".starIcon").innerText="★";
+  item.querySelector(".starLabel").innerText="Otkrivena";
+
+  document.getElementById("starMessage").innerText=
+    starMessages[i];
+
+  document.getElementById("starProgress").innerText=
+    "Otkriveno: "+starsFound.length+" / 4";
+
+  if(starsFound.length===4){
+
+    document.getElementById("starMessage").innerText=
+      "Sve četiri zvijezde su otkrivene. ❤️";
+
+    document.getElementById("starsNext").style.display=
+      "inline-block";
   }
 }
 
 /* PISMO */
 
-const letterText = `Ne znam da li postoji savršen način da se nekome kaže koliko ti znači.
+const letterText=`Ne znam da li postoji savršen način da se nekome kaže koliko ti znači.
 
 Možda ne postoji.
 
@@ -695,72 +885,98 @@ Ne želim da ovo bude samo jedna stranica.
 
 Nešto što nije savršeno, ali je naše.`;
 
-let letterStarted = false;
+function typeLetter(){
 
-function typeLetter() {
-  const el = document.getElementById("typed");
-  const btn = document.getElementById("letterNext");
-  let i = 0;
+  const el=document.getElementById("typed");
+  const btn=document.getElementById("letterNext");
 
-  el.textContent = "";
+  el.textContent="";
+  btn.style.display="none";
 
-  const interval = setInterval(() => {
-    el.textContent += letterText.charAt(i);
+  let i=0;
+
+  const interval=setInterval(()=>{
+
+    el.textContent+=letterText.charAt(i);
     i++;
 
-    if (i >= letterText.length) {
+    if(i>=letterText.length){
       clearInterval(interval);
-      btn.style.display = "inline-block";
+      btn.style.display="inline-block";
     }
-  }, 28);
+
+  },28);
 }
 
-/* FINALE */
+/* ZAVRŠNA SCENA */
 
-function yes() {
-  go("s8");
-  fireworks();
+function yes(){
+  go("s9");
+  celebrate();
 }
 
-function maybe() {
-  document.getElementById("answerHint").innerText =
+function maybe(){
+  document.getElementById("finalMessage").innerText=
     "Možda je sasvim dovoljno za početak. ❤️";
+
+  const btn=document.getElementById("noBtn");
+  btn.innerText="A možda ipak hoću? ❤️";
 }
 
-/* SRCA U FINALE */
+/* CELEBRACIJA */
 
-function fireworks() {
-  for (let i = 0; i < 60; i++) {
-    setTimeout(() => {
-      const x = Math.random() * window.innerWidth;
-      const y = Math.random() * window.innerHeight;
-      floatingHeart(x, y);
-    }, i * 60);
+function celebrate(){
+
+  for(let i=0;i<70;i++){
+
+    setTimeout(()=>{
+
+      floatingHeart(
+        Math.random()*window.innerWidth,
+        Math.random()*window.innerHeight
+      );
+
+    },i*50);
   }
 }
 
-/* RESTART */
+/* RESET */
 
-function restart() {
-  collected = 0;
-  clickedStars = [];
-  letterStarted = false;
+function restart(){
 
-  document.getElementById("score").innerText = "0 / 7";
-  document.getElementById("gameHint").innerText =
-    "Klikni na srca koja pronađeš.";
-  document.getElementById("gameNext").style.display = "none";
-  document.getElementById("letterNext").style.display = "none";
-  document.getElementById("answerHint").innerText = "";
+  collected=0;
+  starsFound=[];
+  letterStarted=false;
+
+  document.getElementById("typed").textContent="";
+  document.getElementById("letterNext").style.display="none";
+
+  document.getElementById("starsNext").style.display="none";
+
+  document.getElementById("starProgress").innerText=
+    "Otkriveno: 0 / 4";
+
+  document.getElementById("starMessage").innerText=
+    "Četiri zvijezde. Četiri male tajne.";
+
+  for(let i=0;i<4;i++){
+    const item=document.getElementById("star"+i);
+    item.classList.remove("done");
+    item.querySelector(".starIcon").innerText=
+      i%2===0?"✦":"✧";
+    item.querySelector(".starLabel").innerText=
+      ["Prva zvijezda","Druga zvijezda",
+       "Treća zvijezda","Četvrta zvijezda"][i];
+  }
+
+  document.getElementById("finalMessage").innerText="";
+  document.getElementById("noBtn").innerText=
+    "A šta ako kažem možda?";
 
   createGame();
-
-  document.getElementById("starMessage").innerHTML =
-    '<span style="color:#bca9db">Čekaju te četiri male tajne.</span>';
-
   go("s1");
 }
-</script>
 
+</script>
 </body>
 </html>
